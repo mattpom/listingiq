@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050A14">
+<meta name="description" content="ListingIQ — AI-powered Etsy SEO. Generate titles, tags, and descriptions that rank.">
+<title>ListingIQ — Etsy SEO Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inconsolata:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #050A14;
+    --deep: #0A1628;
+    --navy: #112240;
+    --electric: #00D4FF;
+    --neon: #00FF94;
+    --gold: #FFD166;
+    --slate: #4A6FA5;
+    --muted: #4A6080;
+    --cream: #E8F0F8;
+    --border: rgba(0,212,255,0.12);
+    --card: rgba(17,34,64,0.7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GLOW ORBS */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(5,10,20,0.92);
+    backdrop-filter: blur(16px);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.15rem;
+  }
+
+  .nav-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+
+  .nav-logo-iq {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--electric);
+  }
+
+  .nav-badge {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    background: linear-gradient(135deg, var(--electric), var(--neon));
+    color: var(--ink);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .nav-badge:hover { opacity: 0.8; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--electric);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--electric); }
+  .hero-title .accent2 { color: var(--neon); }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    font-weight: 400;
+    color: rgba(232,240,248,0.6);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-electric {
+    background: linear-gradient(135deg, var(--electric), var(--neon));
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+  }
+
+  .btn-electric:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--electric); color: var(--electric); }
+
+  /* FEATURE PILLS */
+  .feature-pills {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .pill {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    background: var(--card);
+  }
+
+  /* MAIN TOOL */
+  .tool-container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  /* INPUT PANEL */
+  .input-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .panel-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--electric);
+    margin-bottom: 0.6rem;
+  }
+
+  .panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .input-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .input-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .text-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .text-input:focus { border-color: var(--electric); }
+  .text-input::placeholder { color: var(--muted); }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-option {
+    padding: 0.65rem 0.75rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(232,240,248,0.6);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .cat-option:hover { border-color: var(--electric); color: var(--cream); }
+
+  .cat-option.selected {
+    border-color: var(--electric);
+    background: rgba(0,212,255,0.1);
+    color: var(--electric);
+  }
+
+  .price-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .price-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .price-prefix {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.9rem;
+  }
+
+  .price-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.85rem 1rem 0.85rem 1.75rem;
+    color: var(--cream);
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .price-input:focus { border-color: var(--electric); }
+
+  .analyze-btn {
+    width: 100%;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, var(--electric), var(--neon));
+    border: none;
+    border-radius: 6px;
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analyze-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+
+  .analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* TABS */
+  .output-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.25rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--electric); border-bottom-color: var(--electric); }
+
+  /* OUTPUT PANEL */
+  .output-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    display: none;
+  }
+
+  .output-panel.active { display: block; }
+
+  /* LOADING */
+  .loading-state {
+    text-align: center;
+    padding: 3rem;
+    display: none;
+  }
+
+  .loading-state.active { display: block; }
+
+  .loading-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    max-width: 120px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .loading-dot {
+    width: 100%;
+    padding-top: 100%;
+    border-radius: 3px;
+    background: var(--electric);
+    animation: dotPulse 1.2s ease infinite;
+  }
+
+  .loading-dot:nth-child(2) { animation-delay: 0.1s; background: var(--neon); }
+  .loading-dot:nth-child(3) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(4) { animation-delay: 0.3s; background: var(--neon); }
+  .loading-dot:nth-child(5) { animation-delay: 0.4s; }
+  .loading-dot:nth-child(6) { animation-delay: 0.5s; background: var(--neon); }
+  .loading-dot:nth-child(7) { animation-delay: 0.6s; }
+  .loading-dot:nth-child(8) { animation-delay: 0.7s; background: var(--neon); }
+  .loading-dot:nth-child(9) { animation-delay: 0.8s; }
+
+  .loading-msg {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--electric);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  /* TITLE OUTPUT */
+  .seo-title-box {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .seo-title-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--electric);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .seo-title-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  .char-count {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  .char-count.good { color: var(--neon); }
+  .char-count.warn { color: var(--gold); }
+
+  /* TAGS */
+  .tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag-chip {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.85rem;
+    background: rgba(0,255,148,0.08);
+    border: 1px solid rgba(0,255,148,0.2);
+    border-radius: 4px;
+    color: var(--neon);
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .tag-chip:hover {
+    background: rgba(0,255,148,0.15);
+    transform: translateY(-1px);
+  }
+
+  .tag-chip.copied {
+    background: rgba(0,255,148,0.25);
+    border-color: var(--neon);
+  }
+
+  /* DESCRIPTION */
+  .desc-output {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(232,240,248,0.85);
+    white-space: pre-wrap;
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* SCORE */
+  .score-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .score-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .score-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .score-value.high { color: var(--neon); }
+  .score-value.mid { color: var(--gold); }
+  .score-value.low { color: #FF6B6B; }
+
+  .score-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .score-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* COPY BUTTONS */
+  .copy-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .copy-btn {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .copy-btn:hover { border-color: var(--electric); color: var(--electric); }
+  .copy-btn.success { border-color: var(--neon); color: var(--neon); }
+
+  /* PAYWALL */
+  .paywall-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,10,20,0.94);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .paywall-overlay.active { display: flex; }
+
+  .paywall-card {
+    background: linear-gradient(135deg, var(--deep), var(--navy));
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(0,212,255,0.05);
+  }
+
+  .pw-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--electric), var(--neon));
+    color: var(--ink);
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .pw-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .pw-desc {
+    font-size: 0.875rem;
+    color: rgba(232,240,248,0.6);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .pw-price {
+    margin-bottom: 1.5rem;
+  }
+
+  .pw-amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--electric);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .pw-period {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  .pw-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .pw-features li {
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+    color: rgba(232,240,248,0.8);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .pw-features li::before {
+    content: '→';
+    color: var(--electric);
+    font-family: 'Inconsolata', monospace;
+    flex-shrink: 0;
+  }
+
+  .pw-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .pw-close:hover { color: var(--cream); }
+
+  .pw-note {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* HISTORY STRIP */
+  .history-strip {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    scrollbar-width: none;
+  }
+
+  .history-strip::-webkit-scrollbar { display: none; }
+
+  .history-chip {
+    flex-shrink: 0;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .history-chip:hover { border-color: var(--electric); color: var(--electric); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--navy);
+    border: 1px solid var(--electric);
+    color: var(--electric);
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    z-index: 600;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 2rem 0;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-in { animation: slideIn 0.35s ease forwards; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .tool-container { padding: 0 1rem 4rem; }
+    .input-panel, .output-panel { padding: 1.25rem; }
+    .score-card { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="nav-logo-text">Listing</span>
+    <span class="nav-logo-iq">IQ</span>
+  </div>
+  <span class="nav-badge" onclick="showPaywall()">⚡ PRO — $7.99/mo</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Etsy SEO Intelligence</p>
+  <h1 class="hero-title">
+    Rank Higher.<br>
+    <span class="accent">Sell</span> <span class="accent2">More.</span>
+  </h1>
+  <p class="hero-sub">AI-powered titles, tags, and descriptions built for Etsy's search algorithm. Stop guessing. Start ranking.</p>
+  <div class="hero-actions">
+    <button class="btn-electric" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Optimize My Listing →</button>
+    <button class="btn-ghost" onclick="showPaywall()">See Pro Features</button>
+  </div>
+  <div class="feature-pills">
+    <span class="pill">13 OPTIMIZED TAGS</span>
+    <span class="pill">SEO TITLE</span>
+    <span class="pill">FULL DESCRIPTION</span>
+    <span class="pill">SCORE REPORT</span>
+    <span class="pill">COMPETITOR GAPS</span>
+  </div>
+</section>
+
+<!-- TOOL -->
+<div class="tool-container" id="tool">
+
+  <!-- HISTORY -->
+  <div class="history-strip" id="historyStrip" style="display:none;"></div>
+
+  <!-- INPUT PANEL -->
+  <div class="input-panel">
+    <p class="panel-label">Listing Optimizer</p>
+    <p class="panel-title">Tell us about your product</p>
+
+    <div class="input-group">
+      <label class="input-label">Product Name / Current Title</label>
+      <input type="text" class="text-input" id="productName" placeholder="e.g. Handmade Ceramic Mug, Printable Wedding Invitation, Stoic Journal PDF..." />
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Product Category</label>
+      <div class="category-grid" id="catGrid">
+        <div class="cat-option" data-cat="Digital Downloads" onclick="selectCat(this)">Digital Downloads</div>
+        <div class="cat-option" data-cat="Printables" onclick="selectCat(this)">Printables</div>
+        <div class="cat-option" data-cat="Jewelry" onclick="selectCat(this)">Jewelry</div>
+        <div class="cat-option" data-cat="Home Decor" onclick="selectCat(this)">Home Decor</div>
+        <div class="cat-option" data-cat="Clothing" onclick="selectCat(this)">Clothing</div>
+        <div class="cat-option" data-cat="Art & Prints" onclick="selectCat(this)">Art & Prints</div>
+        <div class="cat-option" data-cat="Planners" onclick="selectCat(this)">Planners</div>
+        <div class="cat-option" data-cat="Gifts" onclick="selectCat(this)">Gifts</div>
+        <div class="cat-option" data-cat="Stickers" onclick="selectCat(this)">Stickers</div>
+        <div class="cat-option" data-cat="Handmade" onclick="selectCat(this)">Handmade</div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Describe your product (keywords, materials, who it's for)</label>
+      <textarea class="text-input" id="productDesc" rows="3" placeholder="e.g. PDF journal for stoic philosophy practice, daily reflection prompts, minimalist design, for men and women, instant download..."></textarea>
+    </div>
+
+    <div class="price-row">
+      <div style="flex:1;min-width:120px;">
+        <label class="input-label">Your Price</label>
+        <div class="price-input-wrap">
+          <span class="price-prefix">$</span>
+          <input type="number" class="price-input" id="productPrice" placeholder="9.99" min="0" step="0.01" />
+        </div>
+      </div>
+      <div style="flex:2;min-width:180px;">
+        <label class="input-label">Target Buyer (optional)</label>
+        <input type="text" class="text-input" id="targetBuyer" placeholder="e.g. busy moms, minimalists, budget shoppers..." />
+      </div>
+    </div>
+
+    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeListing()">
+      ⚡ GENERATE SEO PACKAGE
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-state" id="loadingState">
+    <div class="loading-grid">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+    <p class="loading-msg" id="loadingMsg">ANALYZING YOUR LISTING...</p>
+  </div>
+
+  <!-- OUTPUT PANEL -->
+  <div class="output-panel" id="outputPanel">
+
+    <div class="output-tabs">
+      <button class="tab-btn active" onclick="switchTab('score', this)">Score Report</button>
+      <button class="tab-btn" onclick="switchTab('title', this)">SEO Title</button>
+      <button class="tab-btn" onclick="switchTab('tags', this)">Tags (13)</button>
+      <button class="tab-btn" onclick="switchTab('desc', this)">Description</button>
+    </div>
+
+    <!-- SCORE TAB -->
+    <div id="tab-score" class="tab-content slide-in">
+      <div class="score-card" id="scoreCard"></div>
+      <div id="scoreInsights"></div>
+    </div>
+
+    <!-- TITLE TAB -->
+    <div id="tab-title" class="tab-content slide-in" style="display:none;">
+      <div class="seo-title-box">
+        <p class="seo-title-label">Optimized Etsy Title</p>
+        <p class="seo-title-text" id="titleOutput"></p>
+        <p class="char-count" id="titleCharCount"></p>
+      </div>
+      <div class="copy-row">
+        <button class="copy-btn" onclick="copyText('titleOutput', this)">Copy Title</button>
+        <button class="copy-btn" onclick="showPaywall()">⚡ Save to History</button>
+      </div>
+    </div>
+
+    <!-- TAGS TAB -->
+    <div id="tab-tags" class="tab-content slide-in" style="display:none;">
+      <p class="panel-label" style="margin-bottom:0.75rem;">Click any tag to copy it</p>
+      <div class="tags-grid" id="tagsOutput"></div>
+      <div class="copy-row">
+        <button class="copy-btn" onclick="copyAllTags(this)">Copy All Tags</button>
+        <button class="copy-btn" onclick="showPaywall()">⚡ Export to CSV</button>
+      </div>
+    </div>
+
+    <!-- DESC TAB -->
+    <div id="tab-desc" class="tab-content slide-in" style="display:none;">
+      <div class="desc-output" id="descOutput"></div>
+      <div class="copy-row">
+        <button class="copy-btn" onclick="copyText('descOutput', this)">Copy Description</button>
+        <button class="copy-btn" onclick="showPaywall()">⚡ Save Template</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button class="btn-electric" style="font-size:0.85rem;padding:0.7rem 1.5rem;" onclick="analyzeListing()">↺ Regenerate</button>
+      <button class="btn-ghost" style="font-size:0.85rem;padding:0.7rem 1.5rem;" onclick="showPaywall()">⚡ Unlock Full Report</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PAYWALL -->
+<div class="paywall-overlay" id="paywallOverlay">
+  <div class="paywall-card">
+    <button class="pw-close" onclick="hidePaywall()">×</button>
+    <div class="pw-badge">PRO MEMBERSHIP</div>
+    <h2 class="pw-title">ListingIQ Pro</h2>
+    <p class="pw-desc">Unlimited optimizations, saved listing history, bulk analysis, competitor gap finder, and CSV exports.</p>
+    <div class="pw-price">
+      <div class="pw-amount">$7.99</div>
+      <div class="pw-period">per month · cancel anytime</div>
+    </div>
+    <ul class="pw-features">
+      <li>Unlimited listing optimizations</li>
+      <li>Save & organize listing history</li>
+      <li>Bulk analyze up to 50 listings</li>
+      <li>Competitor keyword gap finder</li>
+      <li>Export tags to CSV for Etsy upload</li>
+      <li>A/B title testing suggestions</li>
+      <li>Seasonal keyword alerts</li>
+    </ul>
+    <button class="btn-electric" style="width:100%;font-size:0.95rem;padding:1rem;" onclick="handleCheckout()">
+      Start Pro — $7.99/month
+    </button>
+    <p class="pw-note">FREE: 3 analyses/month · PRO: Unlimited</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────
+let selectedCat = '';
+let analysesRun = parseInt(localStorage.getItem('liq_analyses') || '0');
+let isPro = localStorage.getItem('liq_pro') === 'true';
+let currentResult = null;
+let history = JSON.parse(localStorage.getItem('liq_history') || '[]');
+const FREE_LIMIT = 3;
+
+// ── INIT ───────────────────────────────────────────────
+window.onload = () => {
+  renderHistory();
+  document.querySelector('.cat-option').classList.add('selected');
+  selectedCat = 'Digital Downloads';
+};
+
+// ── CATEGORY ───────────────────────────────────────────
+function selectCat(el) {
+  document.querySelectorAll('.cat-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedCat = el.dataset.cat;
+}
+
+// ── ANALYZE ────────────────────────────────────────────
+async function analyzeListing() {
+  const name = document.getElementById('productName').value.trim();
+  const desc = document.getElementById('productDesc').value.trim();
+
+  if (!name) { showToast('Enter a product name first'); return; }
+  if (!isPro && analysesRun >= FREE_LIMIT) { showPaywall(); return; }
+
+  const btn = document.getElementById('analyzeBtn');
+  const loading = document.getElementById('loadingState');
+  const output = document.getElementById('outputPanel');
+  const msgs = ['ANALYZING YOUR LISTING...', 'RESEARCHING KEYWORDS...', 'BUILDING TAG STRATEGY...', 'WRITING DESCRIPTION...', 'SCORING YOUR SEO...'];
+
+  btn.disabled = true;
+  loading.classList.add('active');
+  output.classList.remove('active');
+
+  let msgIdx = 0;
+  const msgInt = setInterval(() => {
+    msgIdx = (msgIdx + 1) % msgs.length;
+    document.getElementById('loadingMsg').textContent = msgs[msgIdx];
+  }, 1000);
+
+  try {
+    const prompt = buildPrompt(name, desc);
+    const data = await callClaude(prompt);
+    const text = data.content.map(i => i.text || '').join('');
+    const result = parseResult(text);
+
+    clearInterval(msgInt);
+    loading.classList.remove('active');
+
+    if (result) {
+      currentResult = result;
+      renderResult(result);
+      output.classList.add('active');
+      analysesRun++;
+      localStorage.setItem('liq_analyses', analysesRun);
+      addToHistory(name, result);
+      output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      showToast('Parse error — try again');
+    }
+  } catch (err) {
+    clearInterval(msgInt);
+    loading.classList.remove('active');
+    showToast('Connection error');
+    console.error(err);
+  }
+
+  btn.disabled = false;
+}
+
+// ── BUILD PROMPT ───────────────────────────────────────
+function buildPrompt(name, desc) {
+  const price = document.getElementById('productPrice').value || 'unknown';
+  const buyer = document.getElementById('targetBuyer').value || 'general Etsy shoppers';
+
+  return `You are an expert Etsy SEO specialist. Analyze this product and generate a complete SEO package.
+
+Product: ${name}
+Category: ${selectedCat}
+Description: ${desc || 'Not provided'}
+Price: $${price}
+Target buyer: ${buyer}
+
+Return ONLY valid JSON, no other text:
+{
+  "optimized_title": "SEO-optimized Etsy title under 140 characters using top keywords naturally",
+  "tags": ["tag1","tag2","tag3","tag4","tag5","tag6","tag7","tag8","tag9","tag10","tag11","tag12","tag13"],
+  "description": "Full Etsy product description, 150-250 words. Include keywords naturally, benefits first, then details, then call to action. Use short paragraphs.",
+  "scores": {
+    "overall": 78,
+    "title_strength": 82,
+    "keyword_density": 71,
+    "buyer_appeal": 85,
+    "competition_gap": 65
+  },
+  "insights": [
+    "Insight 1 about what's strong",
+    "Insight 2 about what to improve",
+    "Insight 3 about keyword opportunity"
+  ]
+}
+
+Make the title exactly as it should appear on Etsy. Tags must be 1-20 characters each, relevant, and varied. Description should be ready to copy-paste.`;
+}
+
+// ── CALL CLAUDE ────────────────────────────────────────
+async function callClaude(prompt) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!response.ok) throw new Error(`API ${response.status}`);
+  return response.json();
+}
+
+// ── PARSE ──────────────────────────────────────────────
+function parseResult(text) {
+  try {
+    const clean = text.replace(/```json|```/g, '').trim();
+    return JSON.parse(clean);
+  } catch {
+    const match = text.match(/\{[\s\S]*\}/);
+    if (match) { try { return JSON.parse(match[0]); } catch { return null; } }
+    return null;
+  }
+}
+
+// ── RENDER ─────────────────────────────────────────────
+function renderResult(r) {
+  // Title
+  document.getElementById('titleOutput').textContent = r.optimized_title;
+  const len = r.optimized_title.length;
+  const cc = document.getElementById('titleCharCount');
+  cc.textContent = `${len}/140 characters`;
+  cc.className = 'char-count ' + (len <= 140 ? (len >= 100 ? 'good' : 'mid') : 'warn');
+
+  // Tags
+  const tg = document.getElementById('tagsOutput');
+  tg.innerHTML = '';
+  r.tags.forEach(tag => {
+    const chip = document.createElement('div');
+    chip.className = 'tag-chip';
+    chip.textContent = tag;
+    chip.onclick = () => {
+      navigator.clipboard.writeText(tag);
+      chip.classList.add('copied');
+      setTimeout(() => chip.classList.remove('copied'), 1500);
+      showToast(`Copied: ${tag}`);
+    };
+    tg.appendChild(chip);
+  });
+
+  // Description
+  document.getElementById('descOutput').textContent = r.description;
+
+  // Scores
+  const sc = document.getElementById('scoreCard');
+  sc.innerHTML = '';
+  const scoreMap = [
+    { key: 'overall', label: 'Overall Score' },
+    { key: 'title_strength', label: 'Title Strength' },
+    { key: 'keyword_density', label: 'Keyword Score' },
+    { key: 'buyer_appeal', label: 'Buyer Appeal' },
+    { key: 'competition_gap', label: 'Opportunity' }
+  ];
+
+  scoreMap.forEach(({ key, label }) => {
+    const val = r.scores[key] || 0;
+    const cls = val >= 75 ? 'high' : val >= 55 ? 'mid' : 'low';
+    const color = val >= 75 ? 'var(--neon)' : val >= 55 ? 'var(--gold)' : '#FF6B6B';
+    const item = document.createElement('div');
+    item.className = 'score-item slide-in';
+    item.innerHTML = `
+      <div class="score-value ${cls}">${val}</div>
+      <div class="score-label">${label}</div>
+      <div class="score-bar"><div class="score-fill" style="width:${val}%;background:${color};"></div></div>
+    `;
+    sc.appendChild(item);
+  });
+
+  // Insights
+  const si = document.getElementById('scoreInsights');
+  si.innerHTML = '';
+  if (r.insights && r.insights.length) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-top:1rem;';
+    r.insights.forEach((ins, i) => {
+      const p = document.createElement('p');
+      p.style.cssText = 'font-size:0.875rem;padding:0.6rem 0;border-bottom:1px solid var(--border);color:rgba(232,240,248,0.75);line-height:1.5;';
+      p.innerHTML = `<span style="color:var(--electric);font-family:Inconsolata,monospace;font-size:0.65rem;margin-right:0.5rem;">${String(i+1).padStart(2,'0')}</span>${ins}`;
+      wrap.appendChild(p);
+    });
+    si.appendChild(wrap);
+  }
+}
+
+// ── TABS ───────────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${name}`).style.display = 'block';
+  document.getElementById(`tab-${name}`).classList.add('slide-in');
+  btn.classList.add('active');
+}
+
+// ── COPY ───────────────────────────────────────────────
+function copyText(id, btn) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text);
+  btn.textContent = '✓ Copied!';
+  btn.classList.add('success');
+  setTimeout(() => { btn.textContent = id === 'titleOutput' ? 'Copy Title' : 'Copy Description'; btn.classList.remove('success'); }, 2000);
+  showToast('Copied to clipboard');
+}
+
+function copyAllTags(btn) {
+  if (!currentResult) return;
+  navigator.clipboard.writeText(currentResult.tags.join(', '));
+  btn.textContent = '✓ All Copied!';
+  btn.classList.add('success');
+  setTimeout(() => { btn.textContent = 'Copy All Tags'; btn.classList.remove('success'); }, 2000);
+  showToast('All 13 tags copied');
+}
+
+// ── HISTORY ────────────────────────────────────────────
+function addToHistory(name, result) {
+  history.unshift({ name, score: result.scores.overall, ts: Date.now() });
+  if (history.length > 10) history.pop();
+  localStorage.setItem('liq_history', JSON.stringify(history));
+  renderHistory();
+}
+
+function renderHistory() {
+  const strip = document.getElementById('historyStrip');
+  if (!history.length) { strip.style.display = 'none'; return; }
+  strip.style.display = 'flex';
+  strip.innerHTML = '<span style="font-family:Inconsolata,monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--muted);padding:0.35rem 0;flex-shrink:0;">RECENT:</span>';
+  history.slice(0, 6).forEach(h => {
+    const chip = document.createElement('div');
+    chip.className = 'history-chip';
+    chip.textContent = `${h.name.slice(0, 22)}${h.name.length > 22 ? '…' : ''} · ${h.score}`;
+    strip.appendChild(chip);
+  });
+}
+
+// ── PAYWALL ────────────────────────────────────────────
+function showPaywall() { document.getElementById('paywallOverlay').classList.add('active'); }
+function hidePaywall() { document.getElementById('paywallOverlay').classList.remove('active'); }
+
+function handleCheckout() {
+  showToast('Redirecting to checkout...');
+  setTimeout(() => { window.open('https://buy.stripe.com/your-listingiq-link', '_blank'); }, 500);
+}
+
+document.getElementById('paywallOverlay').addEventListener('click', function(e) {
+  if (e.target === this) hidePaywall();
+});
+
+// ── TOAST ──────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
